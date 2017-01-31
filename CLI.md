@@ -62,7 +62,6 @@ OPTIONS:
 ```
 
 
-
 ## Collecting data (collect)
 
 In order to detect impacted components first we need to update the local database with information.
@@ -88,4 +87,42 @@ OPTIONS:
    --plugins value, -p value  Plugins to load (all or separated by comma) (default: "all")
    --force, -f                Force reload of data
    --no-progress              Don't display progress bar
+```
+
+
+## Display matching vulnerabilities (list)
+
+List all matched components and related vulnerabilities in the database (previously collected)
+
+The easiest command would be ```./vulnerobot list```
+
+But you can also configure where to find the components configuration with the flag : ```--config my/path/to/config```
+limiting the started plugins with the flag : ```--plugins plugin1,plugin2```
+
+Flags  ```--functions``` and ```--components``` permit to limit to a specific set of components.
+
+The output, depending of the value of flag ```--format```, is a json (default) or csv format object in stdout and log information on stderr. This permit to view log and redirect the payload to a pipe/file like this ```./vulnerobot list > output.json```.
+
+#### Full command detail :
+```
+NAME:
+   vulnerobot list - List known CVE in database from a application list
+
+USAGE:
+   vulnerobot list [command options] [arguments...]
+
+DESCRIPTION:
+   Ask each modules to list known vulnerability in database based on application list.
+
+OPTIONS:
+   --config value, -c value   Application list to monitor (default: "data/configuration")
+   --plugins value, -p value  Plugins to load (all or separated by comma) (default: "all")
+   --format value, -f value   Format to output (ex : csv or json) (default: "json")
+   --functions value          Functions to match from configuration (ex : f1,f5,...) (default: "all")
+   --components value         Components to match from configuration (ex : c1,c5,...) (default: "all")
+```
+
+#### Example of output (stdout) :
+```
+{"NVD":[{"Component":{"CPE":"cpe:/o:canonical:ubuntu_linux:16.10","Function":"FP1,FP2","Name":"Ubuntu","Version":"16.10"},"Matchs":[{"Type":"Component","Value":"ubuntu:16.10"}],"Vulns":[{"Source":"NVD","Value":{"CPE":"cpe:/o:canonical:ubuntu_linux:16.10","ID":"CVE-2016-1575","Summary":"The overlayfs implementation in the Linux kernel through 4.5.2 does not properly maintain POSIX ACL xattr data, which allows local users to gain privileges by leveraging a group-writable setgid directory.","URL":"https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2016-1575"}},{"Source":"NVD","Value":{"CPE":"cpe:/o:canonical:ubuntu_linux:16.10","ID":"CVE-2016-1576","Summary":"The overlayfs implementation in the Linux kernel through 4.5.2 does not properly restrict the mount namespace, which allows local users to gain privileges by mounting an overlayfs filesystem on top of a FUSE filesystem, and then executing a crafted setuid program.","URL":"https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2016-1576"}},{"Source":"NVD","Value":{"CPE":"cpe:/o:canonical:ubuntu_linux:16.10","ID":"CVE-2016-9013","Summary":"Django 1.8.x before 1.8.16, 1.9.x before 1.9.11, and 1.10.x before 1.10.3 use a hardcoded password for a temporary database user created when running tests with an Oracle database, which makes it easier for remote attackers to obtain access to the database server by leveraging failure to manually specify a password in the database settings TEST dictionary.","URL":"https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2016-9013"}},{"Source":"NVD","Value":{"CPE":"cpe:/o:canonical:ubuntu_linux:16.10","ID":"CVE-2016-9014","Summary":"Django before 1.8.x before 1.8.16, 1.9.x before 1.9.11, and 1.10.x before 1.10.3, when settings.DEBUG is True, allow remote attackers to conduct DNS rebinding attacks by leveraging failure to validate the HTTP Host header against settings.ALLOWED_HOSTS.","URL":"https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2016-9014"}}]}]}
 ```
