@@ -5,6 +5,9 @@
 
 The command line has a `help` command who describe all commands available and theirs associated flags (global or command specific).
 
+Global flags can configure where to find the components configuration with the flag : ```--config my/path/to/config```
+or where to find the database with the flag : ```--database my/path/to/sqlite.db```
+
 ## Example of default output
 ```
 NAME:
@@ -24,9 +27,11 @@ COMMANDS:
      help, h     Shows a list of commands or help for one command
 
 GLOBAL OPTIONS:
-   --debug, -d    Turns on verbose logging [$DEBUG]
-   --help, -h     show help
-   --version, -v  print the version
+   --debug, -d                   Turns on verbose logging [$DEBUG]
+   --config value, -c value      Application list to monitor (default: "data/configuration")
+   --database value, --db value  Application database to use (default: "data/sqlite.db")
+   --help, -h                    show help
+   --version, -v                 print the version
 ```
 
 
@@ -37,8 +42,6 @@ Permit to view and report information on the current application capabilities (p
 
 The easiest command would be ```./vulnerobot info```
 
-But you can also configure where to find the components configuration with the flag : ```--config my/path/to/config```
-
 The output is a json format object in stdout and log information on stderr. This permit to view log and redirect the payload to a pipe/file like this ```./vulnerobot info > output.json```.
 
 #### Full command detail :
@@ -47,13 +50,10 @@ NAME:
    vulnerobot info - Display global info like the of list plugins availables
 
 USAGE:
-   vulnerobot info [command options] [arguments...]
+   vulnerobot info [arguments...]
 
 DESCRIPTION:
    Ask each modules to describe itself.
-
-OPTIONS:
-   --config value, -c value  Application list to monitor (default: "data/configuration")
 ```
 
 #### Example of output (stdout) :
@@ -68,8 +68,7 @@ In order to detect impacted components first we need to update the local databas
 
 The easiest command would be ```./vulnerobot collect```
 
-But you can also configure where to find the components configuration with the flag : ```--config my/path/to/config```
-, limiting the started plugins with the flag : ```--plugins plugin1,plugin2```
+But you can limit the started plugins with the flag : ```--plugins plugin1,plugin2```
 , force plugins to reload their data : ```--force```
 
 #### Full command detail :
@@ -84,7 +83,6 @@ DESCRIPTION:
    Ask each modules to update their database of known vulnerability based on application list.
 
 OPTIONS:
-   --config value, -c value   Application list to monitor (default: "data/configuration")
    --plugins value, -p value  Plugins to load (all or separated by comma) (default: "all")
    --force, -f                Force reload of data
    --no-progress              Don't display progress bar
@@ -97,8 +95,7 @@ List all matched components and related vulnerabilities in the database (previou
 
 The easiest command would be ```./vulnerobot list```
 
-But you can also configure where to find the components configuration with the flag : ```--config my/path/to/config```
-limiting the started plugins with the flag : ```--plugins plugin1,plugin2```
+But you can also limit the started plugins with the flag : ```--plugins plugin1,plugin2```
 
 Flags  ```--functions``` and ```--components``` permit to limit to a specific set of components.
 
@@ -118,9 +115,8 @@ DESCRIPTION:
    Ask each modules to list known vulnerability in database based on application list.
 
 OPTIONS:
-   --config value, -c value   Application list to monitor (default: "data/configuration")
    --plugins value, -p value  Plugins to load (all or separated by comma) (default: "all")
-   --format value, -f value   Format to output (ex : csv or json) (default: "json")
+   --format value, -f value   Format to output (ex : csv, csv-short or json) (default: "json")
    --functions value          Functions to match from configuration (ex : f1,f5,...) (default: "all")
    --components value         Components to match from configuration (ex : c1,c5,...) (default: "all")
 ```
@@ -138,7 +134,6 @@ Starting a web server that expose a web interface and [api](https://github.com/l
 The easiest command would be ```./vulnerobot web```
 
 But you can also configure the IP and port where the server listen with the flag : ```--listen ":4242" ```
-and configure where to find the components configuration with the flag : ```--config my/path/to/config```
 
 #### Full command detail :
 ```
@@ -149,6 +144,5 @@ USAGE:
    vulnerobot web [command options] [arguments...]
 
 OPTIONS:
-   --config value, -c value  Application list to monitor (default: "data/configuration")
    --listen value, -l value  Address and port to listen (ex: 127.0.0.1:8080 or 127.0.0.1:4242 or :8080) (default: "127.0.0.1:8080")
 ```
