@@ -69,8 +69,8 @@ In order to detect impacted components first we need to update the local databas
 The easiest command would be ```./vulnerobot collect```
 
 But you can also configure where to find the components configuration with the flag : ```--config my/path/to/config```
-limiting the started plugins with the flag : ```--plugins plugin1,plugin2```
-force plugins to reload their datas : ```--force```
+, limiting the started plugins with the flag : ```--plugins plugin1,plugin2```
+, force plugins to reload their datas : ```--force```
 
 #### Full command detail :
 ```
