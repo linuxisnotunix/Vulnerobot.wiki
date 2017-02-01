@@ -132,7 +132,7 @@ OPTIONS:
 
 ## Starting web interface (web)
 
-Starting a web server that expose a web interface and api of the cli commands.
+Starting a web server that expose a web interface and [api](https://github.com/linuxisnotunix/Vulnerobot/wiki/API) of the cli commands.
 
 The easiest command would be ```./vulnerobot web```
 
