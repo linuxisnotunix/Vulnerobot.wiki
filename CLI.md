@@ -103,6 +103,8 @@ Flags  ```--functions``` and ```--components``` permit to limit to a specific se
 
 The output, depending of the value of flag ```--format```, is a json (default) or csv format object in stdout and log information on stderr. This permit to view log and redirect the payload to a pipe/file like this ```./vulnerobot list > output.json```.
 
+A other format "csv-short" permit to export a csv containing only vulnerabilities sources, id and url
+
 #### Full command detail :
 ```
 NAME:
