@@ -137,6 +137,7 @@ Starting a web server that expose a web interface and api of the cli commands.
 The easiest command would be ```./vulnerobot web```
 
 But you can also configure the IP and port where the server listen with the flag : ```--listen ":4242" ```
+and configure where to find the components configuration with the flag : ```--config my/path/to/config```
 
 #### Full command detail :
 ```
