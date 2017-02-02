@@ -1,0 +1,1 @@
+Permit to exploit through a interface the api exposed on the same web server.
