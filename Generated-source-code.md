@@ -1,4 +1,4 @@
-All files generated are created with the command ```make generate``.
+All file generated are created with the command `make generate`.
 This command can be use at any time to update same.
 
 ## Assets
