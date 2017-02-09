@@ -21,4 +21,8 @@ Represent current configuration of program :
 ```
 ## /api/collect
 
+Expose the cli command of the same name accessible [here](https://github.com/linuxisnotunix/Vulnerobot/wiki/CLI).
+
 ## /api/list
+
+Expose the cli command of the same name accessible [here](https://github.com/linuxisnotunix/Vulnerobot/wiki/CLI).
